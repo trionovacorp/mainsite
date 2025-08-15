@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trionova Corp.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="author" content="Trionova Corp.">
+    <meta name="keywords" content="Trionova Corporation, digital agency, web design, app development, digital strategy, creative technology, branding, Nepal">
+    <link rel="icon" href="trionovafavicon.png" type="image/png">
+    <meta name="description" content="Trionova is founded by three friends passionate about design and technology. They create smart websites, apps, and digital strategies to help brands grow online with creativity and care.">
+    <meta property="og:image" content="https://i.imgur.com/uF1elsP.jpeg">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scrollbar from animations */
+            background-color: #F9FAFB; /* bg-gray-50 */
+        }
+        /* Updated CTA Button to match the image */
+        .cta-button {
+            background-color: #F97316; /* orange-500 */
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #EA580C; /* orange-600 */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #F97316; /* Match button color */
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        /* Animation classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Dropdown specific styles */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            z-index: 100;
+            border-radius: 0.5rem; /* rounded-lg */
+            overflow: hidden; /* Ensures rounded corners apply to children */
+            top: calc(100% + 1x); /* Position below the nav link */
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0; /* py-2 */
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none; /* Allows clicks through when hidden */
+        }
+     
+        .dropdown-menu a {
+            color: #4B5563; /* text-gray-700 */
+            padding: 0.75rem 1.25rem; /* px-5 py-3 */
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .dropdown-menu a:hover {
+            background-color: #F3F4F6; /* bg-gray-100 */
+            color: #1F2937; /* text-gray-900 */
+        }
+
+        /* Mobile Dropdown Specific Styles */
+        .mobile-dropdown-menu {
+            display: none;
+            list-style: none;
+            padding-left: 1rem; /* Indent mobile dropdown items */
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .mobile-dropdown-menu.show {
+            display: block;
+        }
+        .mobile-dropdown-menu a {
+            padding: 0.5rem 0; /* py-2 */
+            display: block;
+            color: #4B5563; /* text-gray-600 */
+        }
+        .mobile-dropdown-menu a:hover {
+            color: #1F2937; /* hover:text-gray-900 */
+        }
+/* Dropdown specific styles */
+.dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    /* ... other styles remain ... */
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none; /* Allows clicks through when hidden */
+}
+
+/* New: Show dropdown on hover for desktop */
+.group:hover .dropdown-menu {
+    display: block; /* Make it visible */
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto; /* Make it interactive */
+}
+
+  /* Optional: Basic responsive adjustments */
+        @media (max-width: 768px) {
+            .map-container {
+                width: 95%;
+                padding-bottom: 75%; /* More square for smaller screens */
+            }
+        }
+        .map-container {
+            position: relative; /* For responsiveness */
+            max-width: 1000px; /* Max width for larger screens */
+            padding-bottom: 56.25%; /* 16:9 aspect ratio (height is 56.25% of width) */
+            height: 0;
+            overflow: hidden;
+            background-color: #e0e0e0; /* Placeholder background */
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0; /* Remove default iframe border */
+        }
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: rgba(0,0,0,0.6);
+  padding-top: 55px;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 1000px;
+  background-color: #fff;
+  margin: auto;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: black;
+}
+
+.modal-content a {
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.modal-content a:hover {
+  text-decoration: underline;
+}
+.dot-list {
+  list-style-type: disc; /* Dot bullets */
+  margin-left: 20px;
+  padding-left: 0;
+}
+
+.dot-list li {
+  margin-bottom: 0.5em;
+}
+
+/* Optional: style links and headings for modal */
+.modal-content h1, 
+.modal-content h2 {
+  color: #1a73e8;
+  margin-top: 1em;
+}
+
+.modal-content p {
+  margin: 0.8em 0;
+}
+
+.modal-content a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.modal-content a:hover {
+  text-decoration: underline;
+}
+.founders li p a {
+  margin-left: 8px;
+  color: #1a73e8;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.founders li p a:hover {
+  color: #0b4fa3;
+}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="sticky top-0 z-50 pt-4 pb-2 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <nav class="relative flex items-center justify-between bg-white rounded-full shadow-lg px-6 py-3">
+                <a href="index.html"><img src="logo.svg" alt="trionovacorp" srcset="" style="width: 200px;"></a>
+
+                <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 items-center space-x-8">
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-600 hover:text-gray-900 flex items-center" id="services-dropdown-toggle">
+                            Trio <i class="fas fa-chevron-down text-xs ml-1.5 transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div class="dropdown-menu" id="services-dropdown">
+                            <a href="https://aashutoshkhatiwada.com.np/" target="_blank">Aashutosh</a>
+                            <a href="https://aswasankhadka.com.np/" target="_blank">Aswasan</a>
+                            <a href="https://sugampokhrel.com.np/" target="_blank">Sugam</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-600 hover:text-gray-900 flex items-center" id="industries-dropdown-toggle">
+                            Legal Rules <i class="fas fa-chevron-down text-xs ml-1.5 transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div class="dropdown-menu" id="industries-dropdown">
+                            <a href="#" class="about-link">About</a>
+                            <a href="#" class="policy-link">Company Policy</a>
+                        </div>
+                    </div>
+                    <a href="news.html" class="nav-link text-gray-600 hover:text-gray-900">News</a>
+                     <div class="relative group">
+                        <a href="#" class="nav-link text-gray-600 hover:text-gray-900 flex items-center" id="industries-dropdown-toggle">
+                            Our Works<i class="fas fa-chevron-down text-xs ml-1.5 transition-transform group-hover:rotate-180" ></i>
+                        </a>
+                        <div class="dropdown-menu" id="industries-dropdown">
+                            <a href="https://allstocksinfo.com" target="_blank">AllStocksInfo</a>
+                            <a href="https://khel.one" target="_blank">KhelOne</a>
+                            <a href="mailto:teamtrionova@gmail.com">Advertise with us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="mailto:teamtrionova@gmail.com" class="cta-button px-6 py-2.5 rounded-full font-semibold text-sm">Contact Us</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white mt-2 mx-4 rounded-lg shadow-lg p-4">
+            <div class="mobile-dropdown-parent">
+                <a href="#" class="block py-2 text-gray-600 hover:text-gray-900 flex justify-between items-center" id="mobile-services-toggle">
+                    Trio <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </a>
+                <div class="mobile-dropdown-menu" id="mobile-services-menu">
+                    <a href="https://aashutoshkhatiwada.com.np" target="_blank">Aashutosh</a>
+                    <a href="https://aswasankhadka.com.np" target="_blank">Aswasan</a>
+                    <a href="https://sugampokhrel.com.np" target="_blank">Sugam</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown-parent">
+                <a href="#" class="block py-2 text-gray-600 hover:text-gray-900 flex justify-between items-center" id="mobile-industries-toggle">
+                    Legal Rules <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </a>
+                <div class="mobile-dropdown-menu" id="mobile-industries-menu">
+                    <a href="#" class="about-link">About</a>
+                    <a href="#" class="policy-link">Company Policy</a>
+                    
+
+                </div>
+            </div>
+
+            <a href="#" class="block py-2 text-gray-600 hover:text-gray-900">News</a>
+<a href="#our-works" class="block py-2 text-gray-600 hover:text-gray-900">Our Works</a>            <a href="mailto:teamtrionova@gmail.com" class="block mt-4 cta-button px-6 py-2 rounded-full font-semibold text-center">Contact US</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16 md:py-24 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight fade-in-up">
+                Welcome to <span class="gradient-text" style="background: linear-gradient(90deg, #6A4DE8, #34B3E4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Trionova Corp</span> Innovate. Create. Elevate.
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-600 fade-in-up" style="transition-delay: 150ms;">
+               We’re three friends who came together to turn our passion for design and technology into something meaningful. At Trionova, we imagine new ideas, create beautiful and smart digital experiences, and help brands grow online. Whether it’s websites, apps, or digital strategies — we bring your vision to life with creativity and care.
+            </p>
+            <div class="mt-8 flex justify-center space-x-4 fade-in-up" style="transition-delay: 300ms;">
+                <a href="mailto:teamtrionova@gmail.com" class="bg-purple-600 text-white hover:bg-purple-700 px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:translate-y-[-2px] hover:shadow-lg">Contact Us</a>
+                <a href="#" 
+   class="view-work-btn bg-gray-200 text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-300 transition-all duration-300 hover:translate-y-[-2px] hover:shadow-lg"
+   data-target="work-section">
+   View Our Work
+</a>
+            </div>
+        </div>
+        <div class="mt-12 fade-in-up" style="transition-delay: 450ms;">
+    <img src="ALl.png" 
+         alt="Dashboard Preview" 
+         class="mx-auto rounded-lg shadow-2xl"
+         onclick="openAllWebsites()" 
+         style="cursor: pointer;"> 
+</div>
+        </div>
+    </main>
+
+    <section id="our-works" class="py-12 bg-white work-section">
+        <div class="container mx-auto px-6 fade-in-up">
+            <h3 class="text-center text-gray-500 text-sm font-semibold uppercase tracking-wider">Trusted by innovative companies</h3>
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                <img src="khelone.png" alt="Client Logo 1" class="mx-auto transition-transform hover:scale-110">
+                <img src="bicte.png" alt="Client Logo 2" class="mx-auto transition-transform hover:scale-110">
+                <img src="allstocksinfo.png" alt="Client Logo 3" class="mx-auto transition-transform hover:scale-110">
+                <img src="Andromeda.png" alt="Client Logo 3" class="mx-auto transition-transform hover:scale-110">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 services-section">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Our Services</h2>
+                <p class="mt-4 text-gray-600">We offer a complete suite of services to help you build and grow your brand online, from initial strategy to launch and beyond.</p>
+            </div>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md service-card fade-in-up">
+                    <div class="text-3xl" style="color: #6A4DE8;"><i class="fas fa-palette"></i></div>
+                    <h3 class="mt-4 text-xl font-bold">Web Design (UI/UX)</h3>
+                    <p class="mt-2 text-gray-600">We create intuitive and visually stunning user interfaces that provide a seamless user experience.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md service-card fade-in-up" style="transition-delay: 150ms;">
+                    <div class="text-3xl" style="color: #6A4DE8;"><i class="fab fa-squarespace"></i></div>
+                    <h3 class="mt-4 text-xl font-bold">Webflow Development</h3>
+                    <p class="mt-2 text-gray-600">Pixel-perfect Webflow development to bring your designs to life with clean code and smooth animations.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md service-card fade-in-up" style="transition-delay: 300ms;">
+                    <div class="text-3xl" style="color: #6A4DE8;"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="mt-4 text-xl font-bold">Growth Marketing</h3>
+                    <p class="mt-2 text-gray-600">Data-driven strategies to increase your visibility, generate leads, and boost conversions.</p>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Why You Can <span class="gradient-text" style="background: linear-gradient(90deg, #6A4DE8, #34B3E4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Trust</span> Trionova??</h2>
+                <p class="mt-6 text-gray-600">Trionova is a company started by three friends who love design and technology. We work hard to create great websites and apps that help your business grow.</p>
+                <ul class="mt-6 space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">Passionate Founders: </span>Three friends who love design and technology, dedicated to bringing your ideas to life.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">Teamwork with Care:</span> We work closely with you, with no egos: just honest, creative collaboration.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">Modern & Reliable:</span> We use up-to-date tools to build websites and apps that look great and grow with your business.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 200ms;">
+                <img src="Trust.png" alt="Webflow Showcase" class="rounded-lg shadow-lg transition-transform duration-500 hover:scale-105">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+                <p class="mt-4 text-gray-600">Have questions? We've got answers. Here are some of the most common questions we receive.</p>
+            </div>
+            <div class="mt-12 space-y-4">
+                <details class="faq-item bg-white p-6 rounded-lg shadow-sm group fade-in-up">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center">
+                       What is Trionova Corp and why do you contact us?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform duration-300"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-600">
+                        Trionova Corp is a company started by three friends who love design and technology. We create websites, apps, and digital solutions to help businesses grow. You contact us because we can bring your ideas to life with creativity and care, and help your brand succeed online.
+                    </p>
+                </details>
+                <details class="faq-item bg-white p-6 rounded-lg shadow-sm group fade-in-up" style="transition-delay: 150ms;">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center">
+                       How Long Does a Project Take and What Is the Process?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform duration-300"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-600">
+                        Project time depends on your needs and the project size, usually taking 4 to 8 weeks. We begin by understanding your goals, then design, build, test, and launch your site or app. You’ll stay updated and involved at every step.
+                    </p>
+                </details>
+                <details class="faq-item bg-white p-6 rounded-lg shadow-sm group fade-in-up" style="transition-delay: 300ms;">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center">
+                        What Tools Do You Use and How Do You Communicate?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform duration-300"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-600">
+                       We use modern, reliable tools to build fast and secure websites tailored to your needs. Throughout the project, we keep communication clear and regular via email, calls, or project platforms so you always know what’s happening.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="bg-white">
+        <div class="container mx-auto px-6 py-20 text-center fade-in-up">
+            <div class="bg-gradient-to-r from-purple-600 to-blue-500 text-white p-12 rounded-lg shadow-xl transform transition-transform hover:scale-105 duration-500">
+                    <h2 class="text-3xl md:text-4xl font-bold">Advertise with us..</h2>
+                    <p class="mt-4 max-w-2xl mx-auto">Want to promote your brand to more people? We offer effective advertising opportunities to connect your business with the right audience.
+
+Contact us today to find out how we can help promote your brand and boost your success!</p>
+                    <a href="mailto:teamtrionova@gmail.com" class="mt-8 inline-block bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-110">Advertise with US</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold" style="color: #F97316;">TrioNova Corp.</h3>
+                    <p class="mt-4 text-gray-400">Where three friends' passion for digital excellence comes alive.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="https://www.facebook.com/allstocksinfocapital" class="text-gray-400 hover:text-white transition-transform hover:scale-125"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://x.com/allstocksinfo" class="text-gray-400 hover:text-white transition-transform hover:scale-125"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://allstocksinfo.com/" class="text-gray-400 hover:text-white transition-transform hover:scale-125"><i class="fab fa-dribbble fa-lg"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold tracking-wider uppercase">Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="about-link" class="text-gray-400 hover:text-white" style="color: #c9cacacb;" >About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">News</a></li>
+                        <li><a href="mailto:teamtrionova@gmail.com" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                 <div>
+                   <h4 class="font-semibold tracking-wider uppercase">Contact</h4>
+                    <ul class="mt-4 space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> Sundarharaincha, Biratchowk, BRC</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> teamtrionova@gmail.com</li>
+                       
+                    </ul>
+                </div>
+                <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28522.705870514157!2d87.36065242420507!3d26.66966296482829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef65f840c1eab1%3A0x39b3f89f4bf15bae!2sBiratchowk%2C%20Koshi%20Haraicha%2056600!5e0!3m2!1sen!2snp!4v1752680763617!5m2!1sen!2snp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 TrioNova Corp. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+<!-- About Modal -->
+<div class="about-modal modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+     <h1>Who We Are</h1>
+    <p>Learn about the journey of Trionova Corp. – founded by three friends with a shared vision for digital innovation.</p>
+
+    <div class="section">
+      <h2>Trionova Corporation</h2>
+      <p>Founded on June 5, 2025, Trionova Corp. was born from the shared passion of three friends driven by digital excellence. We specialize in delivering creative, high-impact digital solutions—from web development to digital strategy—that help businesses grow and thrive. At Trionova, innovation meets purpose. Our mission is to turn bold ideas into real-world success by combining technology, design, and strategy.</p>
+      <p><em>Let’s innovate, create, and elevate—together.</em></p>
+    </div>
+
+    <div class="section">
+      <h2>Our Mission</h2>
+      <p>Our mission at Trionova Corp. is to empower businesses and individuals through cutting-edge digital solutions. We strive to deliver exceptional web and mobile applications, innovative designs, and strategic branding that drive growth, enhance user experiences, and create lasting value.</p>
+    </div>
+
+    <div class="section">
+      <h2>Our Vision</h2>
+      <p>We envision a future where technology seamlessly integrates with human creativity, enabling limitless possibilities. Trionova Corp. aims to be a leading force in this digital evolution, recognized globally for our commitment to excellence, integrity, and transformative impact on the online world.</p>
+    </div>
+
+    <div class="section">
+      <h2>Our Values</h2>
+      <ul class="dot-list">
+        <li>Innovation</li>
+        <li>Integrity</li>
+        <li>Collaboration</li>
+        <li>Excellence</li>
+        <li>Customer-Centricity</li>
+      </ul>
+      <p>We believe in fostering a culture of continuous learning, transparent communication, and dedicated partnership to achieve shared success.</p>
+    </div>
+
+    <div class="section">
+      <h2>Meet Our Founders</h2>
+      <ul class="founders">
+        <li>
+            <p>
+        <strong>Aashutosh Khatiwada</strong>
+        <a href="https://www.linkedin.com/in/aashutoshktwd/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://aashutoshkhatiwada.com.np" target="_blank"><i class="fas fa-globe"></i></a>
+      </p>
+        </li>
+        <li>
+       <p>
+        <strong>Aswasan Khadka</strong>
+        <a href="https://www.linkedin.com/in/aswasankhadka9/" target="_blank"><i class="fab fa-linkedin"></i></a>
+         <a href="https://aswasankhadka.com.np" target="_blank"><i class="fas fa-globe"></i></a>
+      </p>
+        </li>
+        <li>
+          <p>
+        <strong>Sugam Pokhrel</strong>
+        <a href="https://www.instagram.com/__s_ug_am_/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://sugampokhrel.com.np" target="_blank"><i class="fas fa-globe"></i></a>
+      </p>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+<!-- Policy Modal -->
+<div class="policy-modal modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+  <h1>Privacy Policy</h1>
+
+  <div class="section">
+    <p>Your privacy is important to us. This policy explains how we collect, use, and protect your data.</p>
+  </div>
+
+  <div class="section">
+    <h2>Our Commitment to Your Privacy</h2>
+    <p>This Privacy Policy describes how Trionova Corp. collects, uses, and discloses information when you use our Services.</p>
+  </div>
+
+  <div class="section">
+    <h2>Information We Collect</h2>
+    <ul class="dot-list">
+      <li><strong>Personal Information:</strong> Name, email, phone, etc.</li>
+      <li><strong>Usage Data:</strong> IP, browser, OS, pages visited, times.</li>
+      <li><strong>Cookies & Tracking:</strong> For tracking activity on our Service.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>How We Use Your Information</h2>
+    <ul class="dot-list">
+      <li>To provide and maintain our Service.</li>
+      <li>To notify you about changes to our Service.</li>
+      <li>To allow participation in interactive features.</li>
+      <li>To provide customer support.</li>
+      <li>To monitor usage and improve services.</li>
+      <li>To send news, offers, or information unless opted out.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Data Security</h2>
+    <p>We strive to protect your data, but cannot guarantee 100% security.</p>
+  </div>
+
+  <div class="section">
+    <h2>Your Data Protection Rights</h2>
+    <ul class="dot-list">
+      <li>Access, update, or delete your data.</li>
+      <li>Rectification, restriction, or objection to processing.</li>
+      <li>Data portability and withdraw consent.</li>
+    </ul>
+    <p>Contact us to exercise your rights.</p>
+  </div>
+
+  <div class="section">
+    <h2>Changes to This Privacy Policy</h2>
+    <p>Policy updates will be posted here and we may notify you via email or on the Service.</p>
+  </div>
+<h1>or</h1>
+  <div class="section">
+    <h2>Contact Us</h2>
+  </div>
+</div>
+    <script>
+        
+// Select modal and all links with class "about-link"
+const modal = document.querySelector('.about-modal');
+const aboutLinks = document.querySelectorAll('.about-link');
+const closeBtn = modal.querySelector('.close');
+
+// Open modal when any About link is clicked
+aboutLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault(); // prevent default anchor behavior
+    modal.style.display = 'block';
+  });
+});
+
+// Close modal when X is clicked
+closeBtn.addEventListener('click', function() {
+  modal.style.display = 'none';
+});
+
+// Close modal when clicking outside modal content
+window.addEventListener('click', function(e) {
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+
+const policyModal = document.querySelector('.policy-modal');
+const policyLinks = document.querySelectorAll('.policy-link');
+const policyClose = policyModal.querySelector('.close');
+
+// Open modal when any policy link clicked
+policyLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    policyModal.style.display = 'block';
+  });
+});
+
+// Close modal when X clicked
+policyClose.addEventListener('click', function() {
+  policyModal.style.display = 'none';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(e) {
+  if(e.target === policyModal) {
+    policyModal.style.display = 'none';
+  }
+});
+
+        
+        // --- Mobile menu toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Desktop Dropdown functionality ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const servicesDropdownToggle = document.getElementById('services-dropdown-toggle');
+            const servicesDropdown = document.getElementById('services-dropdown');
+            const industriesDropdownToggle = document.getElementById('industries-dropdown-toggle');
+            const industriesDropdown = document.getElementById('industries-dropdown');
+
+            function toggleDropdown(dropdownElement, toggleElement) {
+                const isShown = dropdownElement.classList.contains('show');
+                closeAllDropdowns(); // Close any open dropdowns first
+                if (!isShown) {
+                    dropdownElement.classList.add('show');
+                    // Optional: Rotate chevron if it's the toggle element
+                    const chevron = toggleElement.querySelector('.fa-chevron-down');
+                    if (chevron) {
+                        chevron.classList.add('rotate-180');
+                    }
+                }
+            }
+
+            function closeDropdown(dropdownElement, toggleElement) {
+                dropdownElement.classList.remove('show');
+                const chevron = toggleElement.querySelector('.fa-chevron-down');
+                if (chevron) {
+                    chevron.classList.remove('rotate-180');
+                }
+            }
+
+            function closeAllDropdowns() {
+                closeDropdown(servicesDropdown, servicesDropdownToggle);
+                closeDropdown(industriesDropdown, industriesDropdownToggle);
+                // Add calls for any other desktop dropdowns here
+            }
+
+            // Click outside to close dropdowns
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.group') || event.target.closest('#mobile-menu')) {
+                    closeAllDropdowns();
+                }
+            });
+
+            // Toggle Services dropdown on click
+            servicesDropdownToggle.addEventListener('click', (event) => {
+                event.preventDefault(); // Prevent default link behavior
+                toggleDropdown(servicesDropdown, servicesDropdownToggle);
+                event.stopPropagation(); // Stop propagation to prevent document click from closing immediately
+            });
+
+            // Toggle Industries dropdown on click
+            industriesDropdownToggle.addEventListener('click', (event) => {
+                event.preventDefault(); // Prevent default link behavior
+                toggleDropdown(industriesDropdown, industriesDropdownToggle);
+                event.stopPropagation(); // Stop propagation to prevent document click from closing immediately
+            });
+
+            // --- Mobile Dropdown functionality ---
+            const mobileServicesToggle = document.getElementById('mobile-services-toggle');
+            const mobileServicesMenu = document.getElementById('mobile-services-menu');
+            const mobileIndustriesToggle = document.getElementById('mobile-industries-toggle');
+            const mobileIndustriesMenu = document.getElementById('mobile-industries-menu');
+
+            function toggleMobileDropdown(toggleElement, menuElement) {
+                const chevron = toggleElement.querySelector('.fa-chevron-down');
+                if (menuElement.classList.contains('show')) {
+                    menuElement.classList.remove('show');
+                    if (chevron) chevron.classList.remove('rotate-180');
+                } else {
+                    // Close other mobile dropdowns before opening a new one
+                    document.querySelectorAll('.mobile-dropdown-menu.show').forEach(openMenu => {
+                        openMenu.classList.remove('show');
+                        openMenu.previousElementSibling.querySelector('.fa-chevron-down').classList.remove('rotate-180');
+                    });
+                    menuElement.classList.add('show');
+                    if (chevron) chevron.classList.add('rotate-180');
+                }
+            }
+
+            mobileServicesToggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                toggleMobileDropdown(mobileServicesToggle, mobileServicesMenu);
+            });
+
+            mobileIndustriesToggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                toggleMobileDropdown(mobileIndustriesToggle, mobileIndustriesMenu);
+            });
+        });
+
+        // --- On-scroll animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        });
+
+        // Observe all elements with the 'fade-in-up' class
+        const elementsToAnimate = document.querySelectorAll('.fade-in-up');
+        elementsToAnimate.forEach(el => observer.observe(el));
+
+     //   function openAllWebsites() {
+    // Open three websites in new tabs
+  //  window.open('https://aswasankhadka.com.np', '_blank');
+  //  window.open('https://aashutoshkhatiwada.com.np', '_blank');  // Replace with actual URL
+  //  window.open('https://sugampokhrel.com.np', '_blank');      // Replace with actual URL
+//}
+const scrollButtons = document.querySelectorAll('.view-work-btn');
+
+scrollButtons.forEach(btn => {
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); 
+    const targetClass = this.dataset.target;
+    const targetElement = document.querySelector(`.${targetClass}`);
+    if(targetElement){
+      targetElement.scrollIntoView({ behavior: 'smooth' }); 
+    }
+  });
+});
+
+</script>
+</body>
+</html>

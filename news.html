@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News – Trionova Corp.</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="author" content="Trionova Corp.">
+    <meta name="keywords" content="Trionova Corporation, digital agency, web design, app development, digital strategy, creative technology, branding, Nepal">
+    <link rel="icon" href="trionovafavicon.png" type="image/png">
+    <meta name="description" content="Trionova is founded by three friends passionate about design and technology. They create smart websites, apps, and digital strategies to help brands grow online with creativity and care.">
+    <meta property="og:image" content="https://i.imgur.com/uF1elsP.jpeg">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    /* Aggregator styles from index.html */
+    :root{
+      --bg: #0e1116; --bg-elev: #131824; --card: #161c2d;
+      --muted: #99a3b3; --text: #e8edf5; --brand: #7c5cff;
+      --brand-2: #5cc8ff; --ring: rgba(124,92,255,.35);
+      --shadow: rgba(0,0,0,.25); --success: #33d69f; --danger: #ff6b6b;
+    }
+    [data-theme='light']{
+      --bg: #f6f7fb; --bg-elev: #ffffff; --card: #ffffff;
+      --muted: #5b6678; --text: #0e1116; --brand: #6b4dff;
+      --brand-2: #0081ff; --ring: rgba(0,129,255,.25);
+      --shadow: rgba(16,24,40,.08);
+    }
+    .news-wrapper{background: radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.15), transparent 50%),radial-gradient(1000px 500px at 110% 10%, rgba(92,200,255,.18), transparent 50%),var(--bg);color:var(--text);padding:24px;}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1rem;}
+    .input{display:flex;align-items:center;gap:8px;background:var(--bg-elev);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;box-shadow:0 6px 16px var(--shadow)}
+    .input input{background:transparent;color:var(--text);border:none;outline:none;min-width:220px;}
+    .btn{cursor:pointer;border:none;border-radius:14px;padding:10px 14px;font-weight:600;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;box-shadow:0 8px 20px var(--ring);transition:transform .12s ease, box-shadow .12s ease;}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px var(--ring)}
+    .btn.secondary{background:var(--bg-elev);color:var(--text);border:1px solid rgba(255,255,255,.08);}
+    .status{margin:8px 0 18px;font-size:14px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 30%),var(--card);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;box-shadow:0 10px 30px var(--shadow);transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+    .card:hover{transform:translateY(-3px);box-shadow:0 18px 36px var(--shadow);border-color:rgba(124,92,255,.35)}
+    .thumb{width:100%;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(92,200,255,.12));object-fit:cover;}
+    .card h3{margin:10px 0 6px;font-size:18px;line-height:1.3}
+    .meta{color:var(--muted);font-size:13px;}
+    .desc{color:var(--text);margin:10px 0 12px;font-size:14px;}
+    .actions{display:flex;gap:8px;align-items:center;}
+    .pill{padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.1);color:var(--muted);background:var(--bg-elev);}
+    .readmore{margin-left:auto;font-weight:600;}
+  </style>
+</head>
+<body>
+
+<header class="sticky top-0 z-50 pt-4 pb-2 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <nav class="flex items-center justify-between bg-white rounded-full shadow-lg px-6 py-3">
+      <a href="index.html"><img src="logo.svg" alt="Logo" style="width: 200px;"></a>
+      <a href="index.html" class="block py-2 text-gray-600 hover:text-gray-900">Home</a>
+      <a href="mailto:teamtrionova@gmail.com" class="px-6 py-2.5 rounded-full font-semibold text-sm bg-orange-500 text-white">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container mx-auto px-6 py-12 text-center">
+  <h1 class="text-4xl font-bold">Welcome to <span class="text-indigo-500">Stock News</span></h1>
+  <p class="mt-4 text-lg text-gray-600">We serve the latest news directly from the stock market, especially focused on AllStocksInfo’s exclusive updates.</p>
+</main>
+
+<section class="stocknews">
+  <div class="news-wrapper">
+    <div class="controls">
+      <label class="input">
+        <input id="search" type="search" placeholder="Search titles..." />
+      </label>  
+      <button id="refresh" class="btn secondary">Refresh</button>
+      <button id="themeToggle" class="btn">Mode</button>
+    </div>
+    <div id="status" class="status">Loading latest posts…</div>
+    <div id="grid" class="grid"></div>
+  </div>
+</section>
+
+<script>
+const FEED_URL = ("https://allstocksinfo.com/feed/gn");
+const API_URL = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(FEED_URL);
+const ARTICLE_LIMIT = 25; 
+const grid = document.getElementById('grid');
+const statusEl = document.getElementById('status');
+const searchInput = document.getElementById('search');
+const refreshBtn = document.getElementById('refresh');
+let ALL_ITEMS = [];
+
+function setStatus(msg, ok=true){
+  statusEl.textContent = msg;
+  statusEl.style.color = ok ? 'var(--muted)' : 'var(--danger)';
+}
+function strip(html){
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html || '';
+  return tmp.textContent || tmp.innerText || '';
+}
+function truncate(text, n=180){
+  text = (text || '').trim();
+  if(text.length <= n) return text;
+  return text.slice(0, n) + '…';
+}
+function formatDate(d){
+  try{ return new Date(d).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); }
+  catch{ return d || '—'; }
+}
+function cardTemplate(item) {
+  const title = item.title || 'Untitled';
+  const link = item.link || '#';
+  const date = item.pubDate || '';
+  const desc = truncate(strip(item.description || item.contentSnippet || ''));
+
+  // Try multiple possible sources for image
+  const thumb = item.thumbnail 
+    || item.enclosure?.link 
+    || extractFirstImage(item.content || item.description) 
+    || 'https://allstocksinfo.com/wp-content/uploads/2025/06/AllStocksInfoCov.svg';
+
+  return `
+    <article class="card">
+      <img class="thumb" src="${thumb}" alt="${title}" loading="lazy" onerror="this.style.display='none';">
+      <h3><a href="${link}" target="_blank">${title}</a></h3>
+      <div class="meta"> ${formatDate(date)}</div>
+      <p class="desc">${desc}</p>
+      <div class="actions">
+        <span class="pill">AllStocksInfo</span>
+        <a class="readmore" href="${link}" target="_blank">Read more</a>
+      </div>
+    </article>
+  `;
+}
+
+// Helper function to extract first image from HTML description
+function extractFirstImage(html) {
+  if (!html) return '';
+  const temp = document.createElement('div');
+  temp.innerHTML = html;
+  const img = temp.querySelector('img');
+  if (img && img.src) {
+    return img.src;
+  }
+  // Fallback to searching for image URLs in the text content
+  const match = html.match(/<img[^>]+src="([^">]+)"/);
+  if (match && match[1]) {
+    return match[1];
+  }
+  return ''; // No image found
+}
+
+function render(items){
+  if(!items || !items.length){
+    grid.innerHTML = '<p>No posts found.</p>';
+    return;
+  }
+  grid.innerHTML = items.map(cardTemplate).join('');
+}
+
+async function load(){
+    setStatus('Loading latest posts…');
+    try{
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if(!data || !data.items){ throw new Error('Invalid feed'); }
+
+        // Take only the first 25 articles
+        ALL_ITEMS = data.items.slice(0, ARTICLE_LIMIT);
+
+        render(ALL_ITEMS);
+        setStatus(`Showing ${ALL_ITEMS.length} results.`);
+    }catch(err){
+        console.error(err);
+        setStatus('Error loading feed.', false);
+        grid.innerHTML = '<p style="color:red">Failed to load feed.</p>';
+    }
+}
+
+searchInput.addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase();
+  const filtered = !q ? ALL_ITEMS : ALL_ITEMS.filter(it => (it.title||'').toLowerCase().includes(q));
+  render(filtered);
+  setStatus(`Showing ${filtered.length} of ${ALL_ITEMS.length} posts${q?` for “${q}”`:''}`);
+});
+refreshBtn.addEventListener('click', load);
+
+// Theme toggle
+const themeBtn = document.getElementById('themeToggle');
+const html = document.documentElement;
+function applyTheme(mode){ html.setAttribute('data-theme', mode); }
+function currentTheme(){ return localStorage.getItem('asi-theme') || 'auto'; }
+function toggleTheme(){
+  const cur = currentTheme();
+  const next = cur === 'dark' ? 'light' : cur === 'light' ? 'auto' : 'dark';
+  localStorage.setItem('asi-theme', next);
+  applyTheme(next);
+}
+function initTheme(){ applyTheme(currentTheme()); }
+themeBtn.addEventListener('click', toggleTheme);
+
+initTheme();
+load();
+</script>
+</body>
+</html>
